@@ -1,0 +1,82 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Lucas Nuñez — Técnico Informático / Full Stack Developer',
+  description = 'Portfolio de Lucas Nuñez, Técnico Informático y desarrollador full stack en Mar del Plata, Argentina.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Jost:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+    <script>
+      function initScrollEffects() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+        if (reduced) {
+          revealItems.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const siblings = el.parentElement
+                ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute('data-reveal'))
+                : [el];
+              const i = Math.max(0, siblings.indexOf(el));
+              el.style.transitionDelay = `${i * 90}ms`;
+              el.classList.add('is-visible');
+              io.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+        );
+        revealItems.forEach((el) => io.observe(el));
+
+        const layers = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-slow]'),
+        );
+        let raf: number | null = null;
+        const onScroll = () => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = null;
+            const y = window.scrollY || document.documentElement.scrollTop || 0;
+            layers.forEach((layer) => {
+              const k = layer.hasAttribute('data-parallax-slow') ? 0.12 : 0.28;
+              layer.style.transform = `translate3d(0, ${(y * k).toFixed(1)}px, 0)`;
+            });
+          });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      document.addEventListener('astro:page-load', initScrollEffects);
+    </script>
+  </body>
+</html>

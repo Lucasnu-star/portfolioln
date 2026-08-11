@@ -1,0 +1,326 @@
+---
+import { profile } from '../data/cv';
+---
+
+<footer id="contact" class="contact">
+  <div class="container">
+    <div class="contact__grid">
+      <div data-reveal class="contact__info">
+        <div class="contact__intro">
+          <span class="contact__eyebrow">Contacto</span>
+          <h2 class="contact__heading">Hablemos</h2>
+          <p class="contact__lead">
+            Disponible para proyectos freelance y posiciones de desarrollo. Escribime y respondo a la brevedad.
+          </p>
+        </div>
+        <ul class="contact__list">
+          <li class="contact__row">
+            <a href={`mailto:${profile.email}`} class="contact__link">
+              <span class="contact__label">Email</span>
+              <span class="contact__value">{profile.email}</span>
+            </a>
+          </li>
+          <li class="contact__row">
+            <a href={`tel:${profile.phoneHref}`} class="contact__link">
+              <span class="contact__label">Tel&eacute;fono</span>
+              <span class="contact__value">{profile.phone}</span>
+            </a>
+          </li>
+          <li class="contact__row contact__row--static">
+            <span class="contact__label">Ubicaci&oacute;n</span>
+            <span class="contact__value">{profile.location}</span>
+          </li>
+          <li class="contact__row contact__row--socials">
+            <a href={profile.github} target="_blank" rel="noopener" class="contact__social">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener" class="contact__social">LinkedIn</a>
+          </li>
+        </ul>
+      </div>
+
+      <form data-reveal id="contact-form" class="contact-form">
+        <span class="contact-form__label">Enviar un mensaje</span>
+        <label class="field">
+          <span class="field__label">Nombre</span>
+          <input type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre" />
+        </label>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="tu@email.com" />
+        </label>
+        <label class="field">
+          <span class="field__label">Mensaje</span>
+          <textarea name="mensaje" rows="5" required placeholder="Contame en qu&eacute; est&aacute;s trabajando"></textarea>
+        </label>
+        <button type="submit" class="submit-btn" id="contact-submit">Enviar mensaje</button>
+        <p id="contact-sent" class="contact-form__sent" hidden>Se abri&oacute; tu cliente de correo con el mensaje listo.</p>
+      </form>
+    </div>
+
+    <div class="footer-bar">
+      <span>Lucas Nu&ntilde;ez &mdash; T&eacute;cnico Inform&aacute;tico</span>
+      <span>Mar del Plata &middot; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    padding: clamp(56px, 10vw, 120px) var(--pad-x) 46px;
+    background: var(--bg-0);
+  }
+
+  .contact .container {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(32px, 6vw, 64px);
+    align-items: start;
+  }
+
+  .contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .contact__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact__eyebrow {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .contact__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(32px, 6.5vw, 60px);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .contact__lead {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #a8a8a8;
+    max-width: 34ch;
+    text-wrap: pretty;
+  }
+
+  .contact__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact__row {
+    border-top: 1px solid var(--line);
+  }
+
+  .contact__row--static {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 0;
+  }
+
+  .contact__row--socials {
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 24px;
+    padding: 18px 0;
+  }
+
+  .contact__link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 0;
+    min-height: 44px;
+    transition:
+      color 0.3s ease,
+      padding-left 0.3s ease;
+  }
+
+  .contact__link:hover {
+    color: var(--accent);
+    padding-left: 8px;
+  }
+
+  .contact__label {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .contact__value {
+    font-size: 15px;
+  }
+
+  .contact__social {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    border-bottom: 1px solid var(--muted-3);
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .contact__social:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .contact-form {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: clamp(22px, 5vw, 34px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-form__label {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field__label {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .field input,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 13px 14px;
+    min-height: 44px;
+    outline: none;
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .field textarea {
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+    background: var(--hover);
+  }
+
+  .submit-btn {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--bg-0);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 16px 22px;
+    min-height: 48px;
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .submit-btn:hover {
+    background: transparent;
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .contact-form__sent {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-faintest);
+  }
+</style>
+
+<script define:vars={{ contactEmail: profile.email }}>
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    const submit = document.getElementById('contact-submit');
+    const sent = document.getElementById('contact-sent');
+    if (!form || !submit || !sent) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const nombre = fd.get('nombre') || '';
+      const email = fd.get('email') || '';
+      const mensaje = fd.get('mensaje') || '';
+      const subject = 'Contacto desde el portfolio — ' + nombre;
+      const body = mensaje + '\n\n' + nombre + '\n' + email;
+      window.location.href =
+        'mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      submit.textContent = 'Mensaje enviado';
+      sent.hidden = false;
+    });
+  }
+
+  document.addEventListener('astro:page-load', initContactForm);
+</script>

@@ -1,0 +1,157 @@
+---
+import { experience } from '../data/cv';
+---
+
+<section id="experience" class="section" style="background: var(--bg-0);">
+  <div class="container experience">
+    <div data-reveal class="experience__heading">
+      <h2 class="section-heading">Experiencia</h2>
+    </div>
+
+    <ol class="experience__timeline">
+      {experience.map((job) => (
+        <li data-reveal class="experience__card">
+          <span class="experience__dot" aria-hidden="true"></span>
+          <span class="experience__date">{job.date}</span>
+          <h3 class="experience__title">{job.title}</h3>
+          <p class="experience__role">{job.role}</p>
+          <ul class="experience__bullets">
+            {job.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+          <a href={job.repo} target="_blank" rel="noopener" class="link-row">
+            <span>Repositorio GitHub</span>
+            <span class="link-row__arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .experience {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .experience__heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .experience__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-left: 22px;
+    border-left: 1px solid var(--line);
+  }
+
+  .experience__card {
+    position: relative;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1),
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .experience__card:hover {
+    background: var(--line);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+
+  .experience__dot {
+    position: absolute;
+    left: -26px;
+    top: 30px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .experience__date {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+  }
+
+  .experience__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(19px, 5.4vw, 26px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+
+  .experience__role {
+    font-family: var(--font-label);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .experience__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .experience__bullets li {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #c4c4c4;
+    text-wrap: pretty;
+    padding-left: 16px;
+    border-left: 1px solid var(--muted-2);
+  }
+
+  .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 2px 2px;
+    min-height: 46px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition:
+      color 0.3s ease,
+      padding-left 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .link-row:hover {
+    color: var(--accent);
+    padding-left: 10px;
+    border-color: var(--muted-3);
+  }
+
+  .link-row__arrow {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+</style>

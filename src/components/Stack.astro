@@ -1,0 +1,95 @@
+---
+import { stack, stackNote } from '../data/cv';
+---
+
+<section id="stack" class="section" style="background: var(--bg-1);">
+  <div class="container stack">
+    <div data-reveal class="stack__heading">
+      <h2 class="section-heading">Stack</h2>
+    </div>
+
+    <div class="stack__grid">
+      {stack.map((group) => (
+        <div data-reveal class="stack__group">
+          <h3 class="stack__group-title">{group.label}</h3>
+          <ul class="stack__chips">
+            {group.items.map((item) => (
+              <li class="chip">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p data-reveal class="stack__note">{stackNote}</p>
+  </div>
+</section>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .stack__heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .stack__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 26px;
+  }
+
+  .stack__group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stack__group-title {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .stack__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    font-family: var(--font-label);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e0e0e0;
+    padding: 8px 12px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .chip:hover {
+    background: var(--hover);
+    border-color: var(--muted-3);
+  }
+
+  .stack__note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-dimmer);
+  }
+</style>
